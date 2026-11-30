@@ -1,1 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>茶小二 · 收银台</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{font-family:-apple-system,"PingFang SC","Helvetica Neue",sans-serif;background:#f5f6f7;color:#222;min-height:100vh;display:flex;flex-direction:column}
+  .hd{background:#fff;padding:18px;text-align:center;border-bottom:1px solid #eee}
+  .hd h1{font-size:19px;font-weight:600;letter-spacing:1px}
+  .hd p{font-size:12px;color:#999;margin-top:4px}
+  .tag{display:inline-block;margin-top:8px;font-size:11px;color:#b8860b;background:#fff8e6;border:1px solid #ffe0a3;border-radius:10px;padding:2px 10px}
+  .card{background:#fff;margin:12px;border-radius:14px;padding:22px 18px;text-align:center;box-shadow:0 1px 4px rgba(0,0,0,.04)}
+  .cd-label{font-size:13px;color:#666}
+  .cd-time{font-size:40px;font-weight:700;color:#1677ff;font-variant-numeric:tabular-nums;margin:6px 0 2px;letter-spacing:2px}
+  .cd-tip{font-size:12px;color:#999}
+  .cd-time.warn{color:#e64340;animation:blink 1s infinite}
+  @keyframes blink{50%{opacity:.35}}
+  .goods{font-size:15px;font-weight:600;margin-top:14px}
+  .amount{font-size:34px;font-weight:800;color:#e64340;margin:6px 0 14px}
+  .amount small{font-size:14px;font-weight:400;color:#999;margin-left:6px}
+  .btn{display:block;width:100%;padding:14px;border:none;border-radius:26px;font-size:16px;font-weight:600;margin-top:12px;background:#1677ff;color:#fff;}
+  .btn:disabled{background:#dcdfe4;color:#9aa0a8}
+  .status{display:none;width:100%;margin:14px auto;padding:30px 10px;border-radius:10px;flex-direction:column;align-items:center;justify-content:center;border:1px solid #b7eb8f;background:#f6ffed;color:#389e0d}
+  .status .ico{font-size:40px;margin-bottom:10px}
+  .status .t1{font-size:16px;font-weight:600}
+  .status .t2{font-size:12px;margin-top:6px;color:#999;line-height:1.6}
+</style>
+</head>
+<body>
+<div class="hd">
+  <h1>茶小二</h1>
+  <p>订单收银台 · 演示页面</p>
+  <span class="tag">官方渠道 · 拒绝个人码转账</span>
+</div>
 
+<div class="card">
+  <div class="cd-label">招牌柠檬茶 × 2</div>
+  <div class="cd-time" id="cd">15:00</div>
+  <div class="cd-tip">请在倒计时内完成支付</div>
+  <div class="goods">招牌柠檬茶 × 2</div>
+  <div class="amount" id="amount">¥24.00<small>订单 ord_123456</small></div>
+  
+  <div class="status" id="stPaid">
+    <div class="ico">&#10004;</div>
+    <div class="t1">支付成功</div>
+    <div class="t2">感谢惠顾，本页可关闭</div>
+  </div>
+
+  <button class="btn" id="payBtn">模拟支付</button>
+</div>
+
+<div style="text-align:center;font-size:12px;color:#999;line-height:1.7;margin-top:20px;">
+  纯前端演示版，无需后端<br>
+  金额以服务端订单为准（真实环境）
+</div>
+
+<script>
+  let time = 15 * 60; // 15分钟
+  const cd = document.getElementById('cd');
+  const btn = document.getElementById('payBtn');
+  const stPaid = document.getElementById('stPaid');
+  
+  const timer = setInterval(() => {
+    if(time <= 0) {
+      clearInterval(timer);
+      cd.textContent = '00:00';
+      btn.textContent = '订单已失效';
+      btn.disabled = true;
+      return;
+    }
+    time--;
+    let m = Math.floor(time / 60).toString().padStart(2, '0');
+    let s = (time % 60).toString().padStart(2, '0');
+    cd.textContent = m + ':' + s;
+  }, 1000);
+
+  btn.onclick = () => {
+    btn.textContent = '支付确认中...';
+    btn.disabled = true;
+    setTimeout(() => {
+      clearInterval(timer);
+      document.querySelector('.goods').style.display = 'none';
+      document.querySelector('#amount').style.display = 'none';
+      document.querySelector('.cd-label').style.display = 'none';
+      document.querySelector('.cd-tip').style.display = 'none';
+      cd.style.display = 'none';
+      stPaid.style.display = 'flex';
+      btn.textContent = '已完成支付';
+    }, 1000);
+  };
+</script>
+</body>
+</html>
