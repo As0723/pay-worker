@@ -1,0 +1,11 @@
+# 本地私密配置与凭据（不要提交）
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.p8
+secrets/
+credentials/
