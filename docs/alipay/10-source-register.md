@@ -3,18 +3,26 @@
 本仓库以官方链接和自行撰写的笔记为主，不对支付宝网站进行未经许可的全站复制。
 
 ## 官方来源
-| 资料 | 地址 |
-|---|---|
-| 开放平台 | https://open.alipay.com/ |
-| 文档中心 | https://opendocs.alipay.com/home |
-| API 文档 | https://opendocs.alipay.com/apis |
-| 支持中心 | https://open.alipay.com/support/supportCenter.htm |
-| Python 包格式 | https://packaging.python.org/en/latest/discussions/package-formats/ |
+| 资料 | 地址 | 本次核验 |
+|---|---|---|
+| 开放平台 | https://open.alipay.com/ | 2026-12-14 |
+| 文档中心 | https://opendocs.alipay.com/home | 2026-12-14 |
+| API 文档 | https://opendocs.alipay.com/apis | 2026-12-14 |
+| 支持中心（沙箱、签名、支付、授权 FAQ） | https://open.alipay.com/support/supportCenter.htm | 2026-12-14 |
+| 支付服务商开发指引 | https://open.alipay.com/paymentServicer/paymentProvider.htm | 2026-12-14 |
+| 自用型/第三方应用接入流程 | https://open.alipay.com/platform/accessProcessPage.htm | 2026-12-14 |
+| 开发者工具（SDK、密钥、测试监控） | https://open.alipay.com/tool | 2026-12-14 |
+| Python 包格式 | https://packaging.python.org/en/latest/discussions/package-formats/ | 首次归档 |
 
-开放平台支持中心展示新手入门、沙箱、签名、APP/WAP 支付、当面付、电脑网站支付、会员授权、第三方应用授权及沙箱调试/云验收/云监控等分类。
+## 2026-12-14 官方页面核验摘要
+- 支付服务商开发指引：创建应用需实名认证账号；应用处于“开发中”时不能在线上正式调用；沙箱联调所需配置包含沙箱 APPID、网关、应用私钥和支付宝公钥；上线需验收、安全检查并提交审核。
+- 自用型/第三方应用接入流程：自用型应用为自身业务开发；第三方应用服务其他商家，涉及应用发布、审核和服务发布流程。
+- 开发者工具：页面列出多语言 SDK、密钥管理、小程序开发者工具/API 集成工具，以及测试监控工具。
+- 支持中心：可见沙箱支持产品列表、沙箱钱包、密钥生成上传、支付宝公钥查看、参数签名/响应验签、当面付退款、第三方授权及联调日志等帮助入口。
 
 ## 许可规则
 官方页面、图片、SDK、Demo 可能具有不同许可。复制代码前检查 LICENSE、版权和 NOTICE；不移除声明。未经明确授权不复制整站正文或资源。自行整理的笔记保留官方来源链接。
 
 ## 维护
-2026-12-08：建立首批支付宝资料目录、接入笔记和安全模板。官方接口持续更新，使用前核对最新文档。
+2026-12-08：建立首批支付宝资料目录、接入笔记和安全模板。
+2026-12-14：新增产品权限、开发测试与收付款能力管理指南；补充官方应用类型、沙箱、审核上线及开发工具入口核验。仅整理官方页面可公开读取的信息，未操作用户账号或申请任何权限。
